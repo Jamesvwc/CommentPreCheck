@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "commentprecheck",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create a new post",
+        "description": "commentprecheck",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Example form",
+        "description": "Show a simple form",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/example-form"
+      },
+      {
+        "label": "Change keywords and phrases to filter",
+        "description": "Update the set of keywords and phrases that you want the bot to search through when checking comments",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/change-keywords-and-phrases"
+      },
+      {
+        "label": "Debug: Show keywords",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/debug-redis"
+      }
+    ]
+  },
+  "forms": {
+    "exampleForm": "/internal/form/example-submit",
+    "keywordEditor": "/internal/form/keyword-editor-submit"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "commentprecheck_dev"
+  }
+}
